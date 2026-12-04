@@ -12,7 +12,9 @@
 ## Android
 
 Entorno preparado: JDK 21, SDK 36, emulador Google APIs x86_64 y aceleración WHPX.
-`gradlew assembleDebug` terminó con **BUILD SUCCESSFUL** y produjo un APK instalable. La prueba funcional de modo avión está pendiente de que el emulador termine de arrancar. Las capturas de `capturas/web/` son del navegador y **no** se presentan como prueba de modo avión de Android.
+`gradlew assembleDebug` terminó con **BUILD SUCCESSFUL** y produjo un APK instalable. El primer arranque del emulador agotó 300 segundos; se reintentó con renderizado SwiftShader y Vulkan desactivado. Android terminó de arrancar, el APK se instaló con `Success` y se abrió `com.novamarket.ap4/.MainActivity`.
+
+La prueba funcional completa de modo avión **sigue pendiente**. La automatización del WebView falló al conectar Playwright: `Browser.setDownloadBehavior: Browser context management is not supported`. Esto impidió ejecutar el guion automático; no demuestra un fallo del plugin. La secuencia se puede comprobar manualmente en el emulador abierto o en un teléfono con el APK entregado. Las capturas de `capturas/web/` son del navegador y **no** se presentan como prueba de modo avión de Android.
 
 ## Incidencias resueltas durante la preparación
 

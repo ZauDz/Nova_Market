@@ -1,0 +1,14 @@
+{
+  "platform": "Chrome / emulación de desconexión web, NO modo avión Android",
+  "date": "2026-12-03T02:16:10.599Z",
+  "id": "1e5d1fed-1c2c-4603-ac84-8a295561a7ca",
+  "checks": [
+    "Network banner online/offline",
+    "IndexedDB persistence",
+    "Pending restored after reload",
+    "API unreachable is not sync success",
+    "Automatic retry without manual click",
+    "Exactly one server receipt"
+  ],
+  "errors": []
+}

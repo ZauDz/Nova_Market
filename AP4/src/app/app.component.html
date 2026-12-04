@@ -1,0 +1,103 @@
+<ion-app>
+  <ion-header>
+    <ion-toolbar><ion-title>NOVA MARKET <small>Mao · AP4</small></ion-title></ion-toolbar>
+    <app-network-banner />
+    <nav aria-label="Navegación principal">
+      <button [class.active]="screen() === 'catalog'" (click)="screen.set('catalog')">Catálogo</button>
+      <button [class.active]="screen() === 'cart'" (click)="screen.set('cart')">Carrito</button>
+      <button [class.active]="screen() === 'sync'" (click)="screen.set('sync')">Conectividad <span>{{ offline.pending() }}</span></button>
+    </nav>
+  </ion-header>
+  <ion-content>
+    <main>
+      @if (offline.network.status()?.connected === false) {
+        <aside class="offline-note" role="status"><b>Tu compra puede continuar.</b><br>Estas sin conexion, tus datos se guardaran localmente.</aside>
+      }
+      @if (offline.error()) { <aside class="error" role="alert">{{ offline.error() }}</aside> }
+      @if (!offline.ready()) {
+        <p>Abriendo almacenamiento local…</p>
+      } @else {
+        @if (screen() === 'catalog') {
+          <div class="eyebrow">TU TIENDA, TAMBIÉN SIN INTERNET</div>
+          <h1>Lo esencial,<br>siempre contigo.</h1>
+          <p class="intro">Consulta productos y prepara tu pedido. Lo guardamos en este dispositivo y lo enviamos al reconectar.</p>
+          <div class="products">
+            @for (product of catalog; track product.id) {
+              <article class="product">
+                <img [src]="product.image" [alt]="product.name">
+                <div class="product-info">
+                  <span class="eyebrow">{{ product.category }}</span>
+                  <h2>{{ product.name }}</h2><p>{{ product.detail }}</p>
+                  <b class="price">{{ money(product.price) }}</b>
+                  <div class="quantity">
+                    <button [attr.aria-label]="'Quitar ' + product.name" [disabled]="busy() || quantity(product.id) === 0" (click)="change(product.id, quantity(product.id) - 1)">−</button>
+                    <output [attr.aria-label]="'Cantidad de ' + product.name">{{ quantity(product.id) }}</output>
+                    <button [attr.aria-label]="'Agregar ' + product.name" [disabled]="busy() || quantity(product.id) >= 99" (click)="change(product.id, quantity(product.id) + 1)">+</button>
+                    <span>en tu carrito</span>
+                  </div>
+                </div>
+              </article>
+            }
+          </div>
+          <button class="primary full" (click)="screen.set('cart')">Revisar carrito · {{ money(offline.cartTotal()) }}</button>
+          <p class="fine">Catálogo de práctica incluido en la app · Imágenes disponibles offline.</p>
+        }
+        @if (screen() === 'cart') {
+          <button class="back" (click)="screen.set('catalog')">← Regresar al catálogo</button>
+          <div class="eyebrow">RETIRO EN TIENDA · MAO</div>
+          <h1>Tu pedido</h1>
+          <p class="intro">Se guarda primero aquí. El servidor lo confirma cuando vuelva la conexión.</p>
+          @for (line of offline.state().cart; track line.productId) {
+            <article class="cart-line">
+              <div><b>{{ name(line.productId) }}</b><p>{{ line.quantity }} unidad(es)</p></div>
+              <div class="quantity">
+                <button [attr.aria-label]="'Reducir ' + name(line.productId)" [disabled]="busy()" (click)="change(line.productId, line.quantity - 1)">−</button>
+                <b>{{ line.quantity }}</b>
+                <button [attr.aria-label]="'Aumentar ' + name(line.productId)" [disabled]="busy() || line.quantity >= 99" (click)="change(line.productId, line.quantity + 1)">+</button>
+              </div>
+            </article>
+          } @empty { <p class="empty">Tu carrito está vacío. Elige un producto en el catálogo.</p> }
+          <label for="note">Nota para el retiro <span>(opcional)</span></label>
+          <textarea id="note" [(ngModel)]="note" maxlength="200" rows="3" placeholder="Ej.: pasaré por la tienda a las 4:00 p. m."></textarea>
+          <section class="summary"><span>Total estimado</span><strong>{{ money(offline.cartTotal()) }}</strong></section>
+          <button class="primary full" [disabled]="busy() || !offline.state().cart.length" (click)="save()">{{ busy() ? 'Guardando…' : 'Guardar pedido' }}</button>
+          <p class="fine">Pedido de demostración · Efectivo al retirar · No se realiza un cobro.</p>
+        }
+        @if (screen() === 'sync') {
+          <div class="eyebrow">GUARDADO LOCAL + CONFIRMACIÓN REMOTA</div>
+          <h1>Conectividad</h1>
+          <div class="stats">
+            <section><b>{{ offline.pending() }}</b><span>Pendientes</span></section>
+            <section><b>{{ offline.synced() }}</b><span>Sincronizados</span></section>
+          </div>
+          <aside class="sync-message" [class.success]="offline.server() === 'reachable' && !offline.pending()" role="status" aria-live="polite">
+            @if (offline.syncing()) { <ion-spinner name="dots" /> }
+            {{ offline.message() }}
+          </aside>
+          <p class="server-status">Servidor: <b>{{ offline.server() === 'reachable' ? 'Disponible' : offline.server() === 'unreachable' ? 'No disponible' : 'Sin comprobar' }}</b></p>
+          <button class="secondary full" [disabled]="offline.syncing() || !offline.network.status()?.connected" (click)="offline.synchronize()">Comprobar y sincronizar ahora</button>
+          <h2 class="section-title">Tus pedidos</h2>
+          @for (order of offline.state().orders.slice().reverse(); track order.id) {
+            <article class="order" [class.confirmed]="order.status === 'synced'">
+              <div class="order-head"><b>{{ money(order.total) }}</b><span class="badge">{{ order.status === 'synced' ? 'Sincronizado' : 'Pendiente' }}</span></div>
+              <p>@for (line of order.items; track line.productId) { <span>{{ line.quantity }} × {{ name(line.productId) }}<br></span> }</p>
+              @if (order.note) { <p class="order-note">{{ order.note }}</p> }
+              <small>ID {{ order.id.slice(0, 8) }} · {{ order.createdAt | date:'dd/MM HH:mm:ss' }}</small>
+              @if (order.receipt) { <div class="receipt">✓ Recibo {{ order.receipt }}<br>Confirmado {{ order.receivedAt | date:'dd/MM HH:mm:ss' }}</div> }
+            </article>
+          } @empty { <p class="empty">Los pedidos que guardes aparecerán aquí.</p> }
+          <details class="settings">
+            <summary>Configurar servidor de demostración</summary>
+            <p>Emulador: http://10.0.2.2:8304. Teléfono: IP local del PC, en la misma WiFi.</p>
+            <label for="api">Dirección de la API</label>
+            <input id="api" type="url" [(ngModel)]="apiUrl" placeholder="http://192.168.1.5:8304">
+            <button class="secondary full" [disabled]="offline.syncing()" (click)="offline.configure(apiUrl)">Guardar dirección y comprobar</button>
+            <p>Persistencia: @ionic/storage · {{ offline.driver() }}.</p>
+          </details>
+          <p class="fine">“En linea” indica una conexión de red activa. Solo un recibo del servidor confirma la sincronización.</p>
+        }
+      }
+      <footer>NOVA MARKET <span>Hecho para seguir contigo.</span></footer>
+    </main>
+  </ion-content>
+</ion-app>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>AT4 · Conectividad inalámbrica · Zaury Díaz</title>
+<style>
+@page{size:A4 landscape;margin:0}*{box-sizing:border-box}html,body{margin:0;width:297mm;height:210mm}
+body{padding:9mm 13mm 7mm;background:#faf8f3;color:#20382f;font-family:'Segoe UI',Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.top{display:flex;justify-content:space-between;align-items:start;border-bottom:2px solid #20382f;padding-bottom:4mm}
+.eyebrow{font-size:8pt;letter-spacing:2px;font-weight:800;color:#a44717}h1{font:27pt/1.04 Georgia,serif;margin:2mm 0}h1 em{color:#a44717;font-style:normal}
+.identity{text-align:right;font-size:9pt;line-height:1.6;white-space:nowrap}.identity b{display:block;font-size:11pt}
+.sub{font-size:9pt;color:#63736b;margin:2mm 0 0}
+table{width:100%;border-collapse:separate;border-spacing:0;margin-top:4mm;table-layout:fixed;font-size:9pt}
+thead th{text-align:left;font-size:7.5pt;letter-spacing:1px;color:#f5f7f2;background:#20382f;padding:3mm 3.5mm}
+thead th:first-child{border-radius:2mm 0 0 0}thead th:last-child{border-radius:0 2mm 0 0}
+td{vertical-align:top;padding:3mm 3.5mm;border-bottom:1px solid #dce2d7;line-height:1.4;background:#fff}
+tr:nth-child(even) td{background:#f0f3ed}.tech{font-size:15pt;font-weight:750;letter-spacing:-.5px;line-height:1.2}
+.tech small{display:block;font-size:7pt;font-weight:500;letter-spacing:0;color:#67776d;margin-top:1.5mm}
+td strong{display:block;font-size:10pt}td span{display:block;font-size:8pt;color:#607266;margin-top:1mm}
+.pill{display:inline-block;font-size:7pt;border-radius:10mm;background:#dbeadf;color:#23503b;padding:.8mm 2mm;margin-bottom:1mm;font-weight:700}
+.pill.medium{background:#eee5ce;color:#71561d}.pill.high{background:#f1dece;color:#8a471c}
+.note{font-size:7.1pt;line-height:1.35;color:#68766b;margin:2.5mm 0}
+.conclusion{display:grid;grid-template-columns:58mm 1fr;gap:5mm;background:#20382f;border-radius:3mm;color:#fff;padding:4mm 6mm;margin-top:3mm}
+.conclusion .eyebrow{color:#c5dccd;font-size:7pt}.conclusion h2{font:24pt Georgia,serif;margin:1.5mm 0}.conclusion p{font-size:10pt;line-height:1.45;margin:0}
+.flow{font-size:8pt;letter-spacing:.4px;margin-top:2.5mm;color:#d8e6d7}
+.sources{display:flex;justify-content:space-between;align-items:start;gap:6mm;margin-top:4mm;font-size:6.6pt;line-height:1.4;color:#6e7b70}
+a{color:inherit;text-decoration:none}.sources b{color:#a44717}.sources .links{max-width:205mm}
+</style>
+</head>
+<body>
+<header class="top">
+  <div><div class="eyebrow">AT4 / SEMANA 4 / COMPARACIÓN VISUAL</div><h1>Cuatro formas de <em>conectar.</em></h1><p class="sub">Alcance, velocidad y energía: elegir según la tarea, no solo por la rapidez.</p></div>
+  <div class="identity"><b>Zaury Díaz</b>Proyecto integrador: Nova Market<br>Entrega individual · Diciembre 2026</div>
+</header>
+<table aria-label="Comparación de conectividad inalámbrica">
+<colgroup><col style="width:17%"><col style="width:21%"><col style="width:25%"><col style="width:18%"><col style="width:19%"></colgroup>
+<thead><tr><th>TECNOLOGÍA</th><th>ALCANCE ORIENTATIVO¹</th><th>VELOCIDAD DE REFERENCIA²</th><th>CONSUMO EN EL MÓVIL</th><th>USO PRINCIPAL EN APPS</th></tr></thead>
+<tbody>
+<tr>
+ <td class="tech">WiFi<small>Red local · referencia WiFi 6</small></td>
+ <td><strong>≈20–50 m en interiores</strong><span>Puede llegar a ~100 m en exterior despejado; paredes y banda reducen cobertura.</span></td>
+ <td><strong>Decenas a cientos de Mb/s</strong><span>Rendimiento habitual variable. WiFi 6: hasta 9,6 Gb/s PHY agregados; no es la velocidad de un teléfono.</span></td>
+ <td><div class="pill medium">MEDIO</div><span>Más energía que BLE en tareas pequeñas; eficiente para transferencias grandes.</span></td>
+ <td><strong>Acceso a servicios web</strong><span>Catálogos, pedidos, copias y multimedia a través de un router.</span></td>
+</tr>
+<tr>
+ <td class="tech">Bluetooth<br>/ BLE<small>Enlace entre dispositivos</small></td>
+ <td><strong>≈10 m (uso cercano)</strong><span>BLE: decenas a cientos de metros con condiciones favorables. Depende de potencia y PHY.</span></td>
+ <td><strong>Classic: 1–3 Mb/s PHY</strong><span>BLE común: 125 kb/s–2 Mb/s PHY. El caudal de datos útil es menor.</span></td>
+ <td><div class="pill">BLE: MUY BAJO</div><span>Classic consume más con audio continuo. BLE favorece mensajes breves.</span></td>
+ <td><strong>Periféricos y sensores</strong><span>Relojes, salud, beacons; Classic para audio e impresión.</span></td>
+</tr>
+<tr>
+ <td class="tech">NFC<small>Proximidad · 13,56 MHz</small></td>
+ <td><strong>≈0–2 cm típicos</strong><span>Acercar o “tocar”. La distancia depende de las antenas y del modo.</span></td>
+ <td><strong>106–424 kb/s comunes</strong><span>NFC Forum describe modos de 46 kb/s hasta 1,7 Mb/s. Orientado a datos pequeños.</span></td>
+ <td><div class="pill">BAJO POR OPERACIÓN</div><span>Una etiqueta pasiva no necesita batería; el teléfono lector sí aporta energía.</span></td>
+ <td><strong>Pagos y etiquetas</strong><span>Credenciales, billetes, leer una ficha o iniciar un emparejamiento.</span></td>
+</tr>
+<tr>
+ <td class="tech">5G<small>Red móvil del operador</small></td>
+ <td><strong>Cientos de m a varios km</strong><span>Sub-6 GHz cubre más; mmWave suele limitarse a cientos de metros.</span></td>
+ <td><strong>≈100 Mb/s–1 Gb/s³</strong><span>Orientativo en buena cobertura. IMT-2020 fija 20 Gb/s de pico descendente, no por usuario.</span></td>
+ <td><div class="pill high">MEDIO–ALTO</div><span>Varía con señal, módem y tráfico; una señal débil puede elevar el consumo.</span></td>
+ <td><strong>Internet en movimiento</strong><span>Pedidos fuera de casa, mapas, videollamadas y servicios en tiempo real.</span></td>
+</tr>
+</tbody>
+</table>
+<p class="note">¹ Rangos ilustrativos, no garantías. ² Mb/s ≠ MB/s; PHY es la tasa de radio, no el caudal de la app. Se comparan modos de uso común. ³ Depende del operador y despliegue; puede quedar por debajo. La energía es cualitativa: cambia según tráfico, señal y hardware.</p>
+<section class="conclusion">
+  <div><div class="eyebrow">MI ELECCIÓN PARA NOVA MARKET</div><h2>WiFi.</h2><div class="flow">DETECTAR → GUARDAR → SINCRONIZAR</div></div>
+  <p><b>Es la conexión más relevante para consultar productos y enviar pedidos desde casa o la tienda en Mao.</b> Ofrece capacidad suficiente sin gastar la cuota de datos móviles. Si se corta, AP4 conserva el pedido con Ionic Storage y lo envía al volver la red. <b>5G complementa la compra fuera de WiFi;</b> BLE y NFC servirían para periféricos o identificación cercana, pero no sustituyen el acceso al servidor.</p>
+</section>
+<footer class="sources">
+ <div class="links"><b>FUENTES CONSULTADAS</b> · <a href="https://www.wi-fi.org/discover-wi-fi/wi-fi-certified-6">Wi-Fi Alliance: WiFi 6</a> / <a href="https://www.intel.com/content/www/us/en/gaming/resources/wifi-6.html">Intel: WiFi 6</a> · <a href="https://www.bluetooth.com/learn-about-bluetooth/tech-overview/">Bluetooth SIG: Technology Overview</a> · <a href="https://www.nfc-forum.org/learn/nfc-technology/">NFC Forum: NFC Technology</a> · <a href="https://www.itu.int/rec/R-REP-M.2410-2017/en">UIT-R M.2410: requisitos IMT-2020</a>.<br>Enlaces activos en el PDF; notas y referencias completas en FUENTES.md.</div>
+ <div>4 tecnologías · 1 decisión<br><b>NOVA MARKET / AT4</b></div>
+</footer>
+</body></html>

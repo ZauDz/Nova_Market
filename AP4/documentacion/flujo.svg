@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="970" viewBox="0 0 1400 970">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#526b5c"/></marker></defs>
+<rect width="1400" height="970" fill="#faf8f3"/>
+<g font-family="Segoe UI,Arial,sans-serif">
+<text x="55" y="55" fill="#a44717" font-size="17" letter-spacing="3">NOVA MARKET / AP4 / FLUJO OFFLINE-FIRST</text>
+<text x="55" y="105" fill="#213932" font-size="38">Primero guardar. Después sincronizar.</text>
+<g fill="none" stroke="#526b5c" stroke-width="3" marker-end="url(#arrow)">
+<path d="M310 203H365"/><path d="M665 203H720"/><path d="M1040 203H1095"/>
+<path d="M1235 248V300H700V343"/><path d="M700 427V474"/>
+<path d="M560 385H390"/><path d="M700 566V614"/>
+<path d="M845 520H1035"/><path d="M1170 568V600H920V535H840"/>
+<path d="M700 700V745"/><path d="M555 790H370"/><path d="M230 745V520H555"/>
+<path d="M700 835V880"/>
+</g>
+<g fill="#fff" stroke="#cfd8cb" stroke-width="2">
+<rect x="55" y="160" width="255" height="88" rx="14"/><rect x="365" y="160" width="300" height="88" rx="14"/>
+<rect x="720" y="160" width="320" height="88" rx="14"/><rect x="1095" y="160" width="250" height="88" rx="14"/>
+<rect x="540" y="343" width="320" height="84" rx="14"/><rect x="80" y="343" width="310" height="84" rx="14"/>
+<rect x="1035" y="474" width="275" height="94" rx="14"/>
+<rect x="540" y="614" width="320" height="86" rx="14"/>
+<rect x="80" y="745" width="290" height="90" rx="14"/>
+<rect x="1010" y="735" width="310" height="105" rx="14"/>
+<path d="M700 474L845 520L700 566L555 520z" fill="#fff0d4"/>
+<path d="M700 745L845 790L700 835L555 790z" fill="#fff0d4"/>
+<rect x="540" y="880" width="320" height="60" rx="14" fill="#213932"/>
+</g>
+<g fill="#243b30" font-size="19" text-anchor="middle">
+<text x="182" y="194">Abrir APK<tspan x="182" dy="27" font-size="15">Catálogo + imágenes incluidos</tspan></text>
+<text x="515" y="194">Inicializar Ionic Storage<tspan x="515" dy="27" font-size="15">Recuperar carrito y pendientes</tspan></text>
+<text x="880" y="194">Escuchar + consultar red<tspan x="880" dy="27" font-size="15">addListener + getStatus</tspan></text>
+<text x="1220" y="194">Actualizar indicador<tspan x="1220" dy="27" font-size="15">En linea / Sin conexion</tspan></text>
+<text x="700" y="375">Guardar pedido localmente<tspan x="700" dy="27" font-size="15">UUID + nota + productos / IndexedDB</tspan></text>
+<text x="235" y="375">Si falla el guardado<tspan x="235" dy="27" font-size="15">Avisar y conservar el carrito</tspan></text>
+<text x="700" y="526">¿Hay red?</text>
+<text x="1172" y="510">Conservar pendientes<tspan x="1172" dy="26" font-size="15">Mensaje amigable sin conexión</tspan></text>
+<text x="700" y="647">Comprobar API + enviar<tspan x="700" dy="27" font-size="15">Mismo ID en cada reintento</tspan></text>
+<text x="700" y="797">¿Recibo válido?</text>
+<text x="225" y="778">Conservar cola<tspan x="225" dy="26" font-size="15">Reintento automático: 2 a 30 s</tspan></text>
+<text x="1165" y="770">API idempotente<tspan x="1165" dy="26" font-size="15">Guarda antes de devolver el recibo</tspan><tspan x="1165" dy="24" font-size="14">ID repetido = mismo pedido</tspan></text>
+<text x="700" y="907" fill="white">Persistir Sincronizado + recibo<tspan x="700" dy="23" font-size="14">Repetir hasta vaciar pendientes</tspan></text>
+</g>
+<g fill="#a44717" font-size="16" font-weight="700"><text x="875" y="510">NO</text><text x="955" y="590">Al reconectar</text><text x="715" y="592">SÍ</text><text x="440" y="779">NO</text><text x="715" y="863">SÍ</text></g>
+<text x="55" y="940" font-size="13" fill="#66776b">La API guarda antes de responder. Un ID repetido devuelve el mismo recibo.</text>
+</g></svg>

@@ -1,0 +1,22 @@
+flowchart TD
+    A[Iniciar APK: interfaz y catálogo incluidos] --> B[Abrir Ionic Storage / IndexedDB]
+    B --> C[Recuperar carrito y pedidos pendientes]
+    C --> D[Registrar networkStatusChange + consultar getStatus]
+    D --> E[Actualizar banner: En linea / Sin conexion]
+    E --> F[Usuario guarda un pedido]
+    F --> G[Guardar UUID + pedido y vaciar carrito en una escritura]
+    G --> H{¿Escritura local correcta?}
+    H -- No --> I[Mostrar error; conservar carrito]
+    H -- Sí --> J[Mostrar Pendiente y mensaje de guardado]
+    J --> K{¿Hay red?}
+    K -- No --> L[Conservar cola; esperar reconexión]
+    L -->|networkStatusChange| K
+    K -- Sí --> M[Comprobar API y enviar pedido con ID estable]
+    M --> N{¿Recibo válido?}
+    N -- No --> O[Conservar pendiente y reintentar 2–30 s]
+    O --> K
+    N -- Sí --> P[Persistir estado Sincronizado y recibo]
+    P --> Q{¿Quedan pendientes?}
+    Q -- Sí --> K
+    Q -- No --> R[Todo al día]
+    D -->|Inicio / vuelta al primer plano| K

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Nova Market VI</string>
+    <string name="title_activity_main">Nova Market VI</string>
+    <string name="package_name">com.novamarket.ap6</string>
+    <string name="custom_url_scheme">com.novamarket.ap6</string>
+</resources>

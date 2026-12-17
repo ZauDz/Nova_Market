@@ -1,0 +1,5 @@
+Repositorio: https://github.com/ZauDz/Nova_Market
+Carpeta de la Unidad VI (AP6): https://github.com/ZauDz/Nova_Market/tree/main/AP6
+Video de funcionamiento (2 min 06 s): https://cdn.jsdelivr.net/gh/ZauDz/Nova_Market@main/AP6/Video/NovaMarket_AP6_demo.mp4
+Video en GitHub: https://github.com/ZauDz/Nova_Market/blob/main/AP6/Video/NovaMarket_AP6_demo.mp4
+Entrega completa (ZIP): AP6_Diaz_Zaury.zip

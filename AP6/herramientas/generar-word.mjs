@@ -162,7 +162,7 @@ const portada = [
   ...espacio(2),
   coverLine('Participante', true),
   coverLine('Zaury Jose Diaz Hiraldo'),
-  coverLine('Matricula', true),
+  coverLine('Matrícula', true),
   coverLine('100083984'),
   coverLine('Facilitador', true),
   coverLine('Joan Manuel Gregorio Pérez'),
